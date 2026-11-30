@@ -39,11 +39,11 @@ services:
     labels:
       - traefik.enable=true
       - traefik.docker.network=traefik-public
-      - "traefik.http.routers.backend.rule=Host(`${DOMAIN}`) && (PathPrefix(`/api`) || PathPrefix(`/media/`) || PathPrefix(`/admin`) || PathPrefix(`/player`) || PathPrefix(`/static`) || Path(`/sw.js`))"
-      - traefik.http.routers.backend.entrypoints=websecure
-      - traefik.http.routers.backend.tls.certresolver=mytlschallenge
-      - traefik.http.routers.backend.priority=10
-      - traefik.http.services.backend.loadbalancer.server.port=8000
+      - "traefik.http.routers.signage-backend.rule=Host(`${DOMAIN}`) && (PathPrefix(`/api`) || PathPrefix(`/media/`) || PathPrefix(`/admin`) || PathPrefix(`/player`) || PathPrefix(`/static`) || Path(`/sw.js`))"
+      - traefik.http.routers.signage-backend.entrypoints=websecure
+      - traefik.http.routers.signage-backend.tls=true
+      - traefik.http.routers.signage-backend.priority=10
+      - traefik.http.services.signage-backend.loadbalancer.server.port=8000
 
   frontend:
     build: ./frontend
@@ -60,11 +60,11 @@ services:
     labels:
       - traefik.enable=true
       - traefik.docker.network=traefik-public
-      - traefik.http.routers.frontend.rule=Host(`${DOMAIN}`)
-      - traefik.http.routers.frontend.entrypoints=websecure
-      - traefik.http.routers.frontend.tls.certresolver=mytlschallenge
-      - traefik.http.routers.frontend.priority=1
-      - traefik.http.services.frontend.loadbalancer.server.port=5173
+      - traefik.http.routers.signage-frontend.rule=Host(`${DOMAIN}`)
+      - traefik.http.routers.signage-frontend.entrypoints=websecure
+      - traefik.http.routers.signage-frontend.tls=true
+      - traefik.http.routers.signage-frontend.priority=1
+      - traefik.http.services.signage-frontend.loadbalancer.server.port=5173
 
 volumes:
   postgres_data:
